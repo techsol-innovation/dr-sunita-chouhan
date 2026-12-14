@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dr. Sunita Chouhan — Women's Healthcare & Gynaec Laparoscopy Flagship
 
-## Getting Started
+Dedicated multi-page Next.js App Router portfolio, clinical specialization directory, and editorial health journal for **Dr. Sunita Chouhan** (`MBBS, MS OB-GYN, F.MAS, FICOG`), Consultant in Obstetrics & Gynaecology at Kokilaben Dhirubhai Ambani Hospital, Indore and Women's Care Clinic, Vijay Nagar, Indore.
 
-First, run the development server:
+## Tech Stack
+- **Framework:** Next.js 16 (App Router, Turbopack) + React 19 + TypeScript
+- **Styling & Typography:** Tailwind CSS v4, self-hosted Fontshare (`Satoshi`, `Clash Display`) + `Instrument Serif` & `Cormorant Garamond`
+- **Motion:** Framer Motion, GSAP ScrollTrigger & Lenis Smooth Scroll
+- **SEO / AEO / GEO:** Per-route Metadata, dynamic `sitemap.xml`, AI-crawler friendly `robots.txt`, `public/llms.txt`, `public/llms-full.txt`, and structured JSON-LD (`Physician`, `MedicalClinic`, `MedicalProcedure`, `MedicalScholarlyArticle`, `FAQPage`, `BreadcrumbList`)
+
+## Routes
+- `/` — Editorial Flagship Overview
+- `/about` — Verified Academic Qualifications, Leadership & Career Timeline
+- `/specializations` & `/specializations/[slug]` — 6 Dedicated Clinical Treatment Pages
+- `/articles` & `/articles/[slug]` — Articles, Clinical Guides & Doctor's Reflections (with built-in Browser Draft Preview)
+- `/patient-info` — OPD Timings, Fee Clarity, Preparation Checklist & FAQs
+- `/contact` — Dual Indore Clinic Locations & Multi-Step Appointment Request Drawer
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Build & Custom Domain SEO
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+npm run start
+```
 
-## Learn More
+Before deploying to your live domain (e.g., Vercel or custom hosting), set the canonical site URL environment variable:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+NEXT_PUBLIC_SITE_URL=https://yourdomain.com
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This automatically updates canonical tags, OpenGraph URLs, `/sitemap.xml`, `/robots.txt`, and JSON-LD `@id` references.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Publishing New Articles or Reflections
+Add new entries to the `ARTICLES` array in `src/data/articles-data.ts` (or draft & export JSON directly via the **Share a Doctor's Thought** tool on `/articles`).

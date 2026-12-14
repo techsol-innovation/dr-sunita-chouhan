@@ -1,26 +1,167 @@
 @import "tailwindcss";
 
+/* Self-hosted Fontshare Typefaces */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-alabaster: #faf7f4;
+  --bg-linen: #f4efe9;
+  --bg-sage-mist: #edf0ec;
+  --bg-blush-whisper: #f7eceb;
+  --accent-emerald-teal: #153c3b;
+  --accent-emerald-deep: #0d2928;
+  --accent-rose-terracotta: #b86872;
+  --accent-rose-hover: #a2555f;
+  --accent-rose-soft: #f2dfe0;
+  --accent-champagne: #c4a47a;
+  --text-primary: #143332;
+  --text-secondary: #4a5a59;
+  --text-muted: #728180;
+  --border-hairline: rgba(21, 60, 59, 0.1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-alabaster: var(--bg-alabaster);
+  --color-ivory-card: var(--bg-linen);
+  --color-sage-card: var(--bg-sage-mist);
+  --color-blush-card: var(--bg-blush-whisper);
+  --color-emerald-teal: var(--accent-emerald-teal);
+  --color-emerald-deep: var(--accent-emerald-deep);
+  --color-rose-terracotta: var(--accent-rose-terracotta);
+  --color-rose-hover: var(--accent-rose-hover);
+  --color-rose-soft: var(--accent-rose-soft);
+  --color-champagne: var(--accent-champagne);
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --font-serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", "Instrument Serif", Georgia, serif;
+  --font-display: "Clash Display", "Satoshi", system-ui, sans-serif;
+  --font-sans: "Satoshi", system-ui, sans-serif;
+  --font-body: "Satoshi", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-alabaster);
+  color: var(--text-primary);
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-alabaster);
+  color: var(--text-primary);
+  font-family: "Satoshi", system-ui, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent-rose-soft);
+  color: var(--accent-emerald-teal);
+}
+
+/* Custom Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-linen);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(21, 60, 59, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 104, 114, 0.65);
+}
+
+.glass-editorial {
+  background: rgba(250, 247, 244, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.glass-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(21, 60, 59, 0.97) 0%,
+    rgba(13, 41, 40, 0.99) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-rose-terracotta);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
