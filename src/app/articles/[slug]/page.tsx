@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +9,7 @@ import { DOCTOR_PROFILE, SPECIALIZATIONS } from "@/data/doctor-data";
 import { ArticleJsonLd } from "@/components/seo/JsonLd";
 import { BookingTriggerButton } from "@/components/BookingTriggerButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { canonicalUrl } from "@/lib/seo-config";
+import { canonicalUrl, OG_IMAGES, twitterCard } from "@/lib/seo-config";
 
 export function generateStaticParams() {
   return ARTICLES.map((article) => ({ slug: article.slug }));
@@ -24,7 +25,8 @@ export async function generateMetadata({
   if (!article) return {};
 
   return {
-    title: article.seoTitle,
+    // seoTitle already carries the doctor's name, so skip the layout template.
+    title: { absolute: article.seoTitle },
     description: article.seoDescription,
     keywords: article.keywords,
     authors: [{ name: DOCTOR_PROFILE.name }],
@@ -36,11 +38,49 @@ export async function generateMetadata({
       type: "article",
       publishedTime: article.publishedDate,
       authors: [DOCTOR_PROFILE.name],
+      images: OG_IMAGES,
     },
+    twitter: twitterCard(article.seoTitle, article.seoDescription),
   };
 }
 
-export default async function ArticleDetailPage({
+/**
+ * The page never awaits `params`: the article frame is a shell shared by every
+ * article link (instant navigation); the slug-specific content streams in
+ * inside <Suspense>.
+ */
+export default function ArticleDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <article className="bg-alabaster py-14 sm:py-20">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <Suspense fallback={<ArticleSkeleton />}>
+          <ArticleDetails params={params} />
+        </Suspense>
+      </div>
+    </article>
+  );
+}
+
+function ArticleSkeleton() {
+  return (
+    <div aria-hidden="true" className="animate-pulse">
+      <div className="mb-8 h-3 w-56 rounded-full bg-emerald-teal/10" />
+      <div className="h-6 w-48 rounded-full bg-rose-soft/80" />
+      <div className="mt-4 h-12 w-4/5 rounded-2xl bg-emerald-teal/10" />
+      <div className="mt-4 h-4 w-full rounded-full bg-emerald-teal/8" />
+      <div className="mt-2 h-4 w-2/3 rounded-full bg-emerald-teal/8" />
+      <div className="mt-6 h-20 border-y border-emerald-teal/10" />
+      <div className="mt-8 h-28 rounded-[24px] bg-white" />
+      <div className="mt-8 h-40 rounded-[24px] bg-ivory-card" />
+    </div>
+  );
+}
+
+async function ArticleDetails({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -62,8 +102,8 @@ export default async function ArticleDetailPage({
     <>
       <ArticleJsonLd article={article} />
 
-      <article className="bg-alabaster py-14 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div>
+        <div>
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
@@ -111,13 +151,13 @@ export default async function ArticleDetailPage({
 
             {/* Author Attribution (E-E-A-T Signal) */}
             <div className="mt-6 flex items-center gap-3.5 border-y border-emerald-teal/10 py-4">
-              <div className="relative h-11 w-11 overflow-hidden rounded-full border border-emerald-teal/15">
+              <div className="relative h-11 w-11 overflow-hidden rounded-full border border-emerald-teal/15 bg-blush-card">
                 <Image
-                  src="/images/dr-sunita-portrait.jpg"
+                  src="/images/dr-sunita-chouhan.png"
                   alt={DOCTOR_PROFILE.name}
                   fill
                   sizes="44px"
-                  className="object-cover object-top"
+                  className="scale-[1.6] object-cover object-[50%_10%] origin-[50%_30%]"
                 />
               </div>
               <div className="font-sans text-xs">
@@ -309,7 +349,7 @@ export default async function ArticleDetailPage({
             </div>
           </section>
         </div>
-      </article>
+      </div>
     </>
   );
 }

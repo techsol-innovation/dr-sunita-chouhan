@@ -12,10 +12,9 @@ import { FaqPageJsonLd } from "@/components/seo/JsonLd";
 import { canonicalUrl } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title:
-    "Patient Information, OPD Timings, Fees & FAQs | Dr. Sunita Chouhan Indore",
+  title: "OPD Timings, Fees & FAQs",
   description:
-    "Consultation timings at Kokilaben Hospital Indore & Women's Care Clinic Vijay Nagar, estimated OPD fees (~₹1,000), report checklist, online video consults, and clinical FAQs.",
+    "OPD timings at Kokilaben Hospital Indore & Women's Care Clinic Vijay Nagar, consultation fees (~₹1,000), what to bring, online consults and FAQs.",
   alternates: { canonical: canonicalUrl("/patient-info") },
 };
 
@@ -138,7 +137,7 @@ export default function PatientInfoPage() {
           </div>
 
           {/* Comprehensive FAQ Section */}
-          <div className="mt-14">
+          <div id="faqs" className="mt-14 scroll-mt-28">
             <h2 className="mb-6 font-serif text-3xl text-emerald-teal">
               Frequently Asked Questions
             </h2>

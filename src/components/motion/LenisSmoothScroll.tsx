@@ -33,6 +33,13 @@ export function LenisSmoothScroll({
     lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
+    // Hold scrolling while the logo intro plays.
+    const startAfterIntro = () => lenis.start();
+    if (document.documentElement.dataset.intro === "play") {
+      lenis.stop();
+      window.addEventListener("intro:done", startAfterIntro, { once: true });
+    }
+
     const tick = (time: number) => {
       lenis.raf(time * 1000);
     };
@@ -41,6 +48,7 @@ export function LenisSmoothScroll({
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      window.removeEventListener("intro:done", startAfterIntro);
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;

@@ -9,13 +9,13 @@ import {
 } from "@/data/doctor-data";
 import { BookingTriggerButton } from "@/components/BookingTriggerButton";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ProceduresAndRecognitions } from "@/components/home/HomeSections";
 import { canonicalUrl, SITE_URL } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title:
-    "About Dr. Sunita Chouhan | MBBS, MS, F.MAS, FICOG — Experience & Education",
+  title: { absolute: "About Dr. Sunita Chouhan | Gynecologist in Indore" },
   description:
-    "Verified academic qualifications and 25+ years clinical career of Dr. Sunita Chouhan in Indore: MBBS (MGM Indore, 1996), MS OB-GYN (GRMC Gwalior, 2001), F.MAS (2014), FICOG, Ex-Apollo & Synergy Hospital, currently at Kokilaben Hospital Indore.",
+    "MBBS (MGM Indore), MS OB-GYN (GRMC Gwalior), F.MAS, FICOG. 22+ years; ex-Apollo & Synergy, now Lead Consultant at Kokilaben Hospital Indore.",
   alternates: { canonical: canonicalUrl("/about") },
 };
 
@@ -51,7 +51,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="font-display text-xs font-medium tracking-[0.18em] uppercase text-rose-terracotta">
-                Physician Profile • 25+ Years Experience
+                Physician Profile • 22+ Years Experience
               </p>
               <h1 className="mt-3 font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.06] text-emerald-teal">
                 {DOCTOR_PROFILE.name}
@@ -68,23 +68,31 @@ export default function AboutPage() {
                 <p className="mt-2 font-sans text-sm sm:text-[15px] leading-relaxed text-ink-secondary">
                   Dr. Sunita Chouhan is a senior Obstetrician, Gynaecologist,
                   and Gynaec Laparoscopic Surgeon practicing in Indore, Madhya
-                  Pradesh. With over 25 years of medical experience since earning
-                  her MBBS at MGM Medical College Indore (1996) and MS at GRMC
-                  Gwalior (2001), she serves as Consultant in the Department of
-                  Obstetrics &amp; Gynaecology at Kokilaben Dhirubhai Ambani
-                  Hospital, Indore and leads Women&apos;s Care Clinic in Vijay
-                  Nagar.
+                  Pradesh. With over 22 years of experience since earning her
+                  MBBS at MGM Medical College Indore (1996) and MS at GR Medical
+                  College Gwalior (2001), she serves as Lead Consultant,
+                  Obstetrics &amp; Gynaecology (Mother &amp; Child) at Kokilaben
+                  Dhirubhai Ambani Hospital, Indore, and has run Women&apos;s
+                  Care Clinic &amp; Gynec Laparoscopic Center in Vijay Nagar
+                  since 2002. Her special interests are gynaecological
+                  laparoscopic surgery and infertility.
+                </p>
+                <p className="mt-3 font-serif italic text-lg text-emerald-teal">
+                  “{DOCTOR_PROFILE.mantra}”
+                </p>
+                <p className="mt-2 font-sans text-xs text-ink-muted">
+                  Languages: {DOCTOR_PROFILE.languages.join(", ")}
                 </p>
               </div>
 
               <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 font-sans text-sm text-ink-primary">
                 {[
-                  "Life Member: FOGSI & AMASI",
-                  "F.MAS — Minimal Access Surgery Fellowship (2014)",
-                  "FICOG — Indian College of Obstetrics & Gynaecology",
-                  "Infertility Training: Niles & Aakar IVF Center, Mumbai",
-                  "Laparoscopy & Hysteroscopy: Paul's Hospital, Cochin",
-                  "Ultrasonography: Sodani Diagnostic Center, Indore",
+                  ...DOCTOR_PROFILE.memberships,
+                  "F.MAS — Fellowship in Minimal Access Surgery (AMASICON 2014)",
+                  "FICOG — Fellow, Indian College of Obstetrics & Gynaecology",
+                  "Infertility Training: Niles & Aakar IVF Center, Mumbai (2007)",
+                  "Laparoscopy & Hysteroscopy: Paul's Hospital, Cochin (2007)",
+                  "Ultrasonography: Sodani Diagnostic Center, Indore (PCPNDT)",
                 ].map((cred) => (
                   <div key={cred} className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-rose-terracotta" />
@@ -105,14 +113,15 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-5 space-y-5">
-              <div className="overflow-hidden rounded-[28px] border border-emerald-teal/10 bg-white">
+              <div className="overflow-hidden rounded-[28px] border border-emerald-teal/10 bg-gradient-to-b from-blush-card to-ivory-card">
                 <div className="relative aspect-[3/4]">
                   <Image
-                    src="/images/dr-sunita-portrait.jpg"
+                    src="/images/dr-sunita-chouhan.png"
                     alt="Dr. Sunita Chouhan — Consultant Gynecologist at Kokilaben Dhirubhai Ambani Hospital Indore"
                     fill
+                    quality={90}
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-top"
+                    className="object-contain object-bottom pt-6"
                   />
                 </div>
               </div>
@@ -120,7 +129,10 @@ export default function AboutPage() {
           </div>
 
           {/* Academic & Clinical Career Timeline */}
-          <section className="mt-20 border-t border-emerald-teal/10 pt-16">
+          <section
+            id="experience"
+            className="mt-20 scroll-mt-28 border-t border-emerald-teal/10 pt-16"
+          >
             <div className="max-w-2xl">
               <p className="font-display text-xs font-medium tracking-[0.18em] uppercase text-rose-terracotta">
                 Education &amp; Leadership
@@ -131,9 +143,13 @@ export default function AboutPage() {
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {CAREER_MILESTONES.map((item, idx) => {
+              {CAREER_MILESTONES.map((item) => {
                 const Icon =
-                  idx < 2 ? GraduationCap : idx === 2 ? Award : Building2;
+                  item.id === "mgm" || item.id === "grmc"
+                    ? GraduationCap
+                    : item.id === "fellowships"
+                      ? Award
+                      : Building2;
                 return (
                   <div
                     key={item.id}
@@ -168,6 +184,8 @@ export default function AboutPage() {
                 );
               })}
             </div>
+
+            <ProceduresAndRecognitions className="mt-12" />
           </section>
 
           {/* Sanctuary Suite Showcase & Trust Pillars */}

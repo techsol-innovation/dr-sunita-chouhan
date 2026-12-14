@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Building2, Clock, ExternalLink, MapPin, Phone } from "lucide-react";
 import { CLINIC_LOCATIONS, DOCTOR_PROFILE } from "@/data/doctor-data";
+import { LOCATION_PAGES } from "@/data/treatments-data";
 import { BookingTriggerButton } from "@/components/BookingTriggerButton";
 import { canonicalUrl } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title:
-    "Contact & Appointments | Kokilaben Hospital & Women's Care Clinic Indore",
+  title: "Book an Appointment in Indore",
   description:
-    "Book an appointment with Dr. Sunita Chouhan at Kokilaben Dhirubhai Ambani Hospital (Nipania, Indore) or Women's Care Clinic (Vijay Nagar, Indore). Phone: +91 98260 66765.",
+    "Book with Dr. Sunita Chouhan at Kokilaben Hospital, Nipania or Women's Care Clinic, Vijay Nagar, Indore. Call or WhatsApp +91 98260 66765.",
   alternates: { canonical: canonicalUrl("/contact") },
 };
 
@@ -99,6 +99,15 @@ export default function ContactPage() {
                   label={`Request ${loc.id === "kdah" ? "KDAH" : "Clinic"} Slot →`}
                   mode={loc.id}
                 />
+                {LOCATION_PAGES.filter((l) => l.clinicId === loc.id).map((l) => (
+                  <Link
+                    key={l.slug}
+                    href={`/locations/${l.slug}`}
+                    className="font-sans text-xs font-semibold text-emerald-teal underline-offset-4 hover:text-rose-terracotta hover:underline"
+                  >
+                    Clinic details &amp; directions
+                  </Link>
+                ))}
                 {loc.id === "kdah" && (
                   <a
                     href={DOCTOR_PROFILE.kdahOfficialPortal}

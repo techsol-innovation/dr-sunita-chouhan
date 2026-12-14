@@ -1,12 +1,13 @@
 # Dr. Sunita Chouhan — Obstetrician, Gynaecologist & Laparoscopic Surgeon (Indore, India)
 
-> Dr. Sunita Chouhan (MBBS, MS OB-GYN, F.MAS, FICOG) is a senior Obstetrician, Gynaecologist, Gynaec Laparoscopic Surgeon, and Infertility Specialist with 25+ years of clinical experience in Indore, Madhya Pradesh. She practices as Consultant (Department of Obstetrics & Gynaecology — Mother & Child Care) at Kokilaben Dhirubhai Ambani Hospital, Indore and leads Women's Care Clinic & Gynec Laparoscopic Center in Vijay Nagar, Indore.
+> Dr. Sunita Chouhan (MBBS, MS OB-GYN, F.MAS, FICOG) is a senior Obstetrician, Gynaecologist, Gynaec Laparoscopic Surgeon, and Infertility Specialist with 22+ years of clinical experience in Indore, Madhya Pradesh. She practices as Lead Consultant (Department of Obstetrics & Gynaecology — Mother & Child Care) at Kokilaben Dhirubhai Ambani Hospital, Indore and leads Women's Care Clinic & Gynec Laparoscopic Center in Vijay Nagar, Indore.
 
 ## Key Verified Credentials
 - **Degrees & Fellowships:** MBBS (MGM Medical College, Indore, 1996); MS Obstetrics & Gynaecology (GRMC, Gwalior, 2001); F.MAS — Fellowship in Minimal Access Surgery (2014); FICOG — Fellow of Indian College of Obstetrics & Gynaecology.
 - **Specialized Training:** Infertility Training (Niles & Aakar IVF Center, Mumbai, 2007); Advanced Laparoscopy & Hysteroscopy (Paul's Hospital, Cochin, 2007); Ultrasonography (Sodani Diagnostic Center, Indore).
-- **Memberships:** Federation of Obstetric and Gynaecological Societies of India (FOGSI); Association of Minimal Access Surgeons of India (AMASI).
-- **Past Leadership:** Ex-Head of Gynae Laparoscopic Surgery, High-Risk Obstetric & Infertility Unit at Synergy Hospital, Indore; Senior Consultant at Apollo Hospitals, Indore.
+- **Memberships:** Life-time member of IMA, IAGE and ISAR; Member of FOGSI.
+- **Recognitions:** Organizing Co-Chairperson, AMASICON 2013; Organizing Team Member, AICOG 2022; Treasurer, IOGS 2022–2023.
+- **Past Leadership:** Ex-Head of Gynae Laparoscopic Surgery, High-Risk Obstetric & Infertility Unit at Synergy Hospital, Indore; Senior Consultant at Apollo Hospital, Indore (Jan 2014 – Aug 2020).
 
 ## Locations & Contact
 - **Hospital OPD:** Kokilaben Dhirubhai Ambani Hospital, No. 1, BCM Estate, Shri Badalchand Mehta Marg, Tulsi Nagar, Nipania, Indore, MP 452010 (Mon–Sat, typically 10:00 AM – 6:00 PM; standard OPD fee approx. ₹1,000).
@@ -22,7 +23,26 @@
 - [Infertility & Fertility Care](/specializations/infertility-treatment): Ovulation induction, follicular tracking, IUI & fertility-enhancing laparoscopy.
 - [Operative & Diagnostic Hysteroscopy](/specializations/hysteroscopy): Scarless polyp, fibroid, septum & adhesion procedures.
 - [PCOS & Menstrual Health](/specializations/pcos-menstrual-health): Adolescent gynecology, PCOS metabolic protocols & abnormal uterine bleeding.
-- [Menopause & Preventive Screening](/specializations/menopause-preventive-care): Pap smear, HPV DNA, colposcopy, ovarian health & menopause clinic.
+- [Menopause & Midlife Care](/specializations/menopause-preventive-care): Perimenopause & menopause counselling, post-menopausal bleeding checks, prolapse care.
+- [Preventive Women's Health & Screening](/specializations/preventive-screening): Pap smear, HPV DNA, colposcopy, cryo therapy & cautery, ovarian cancer screening.
+
+## Treatments in Indore
+- [Laparoscopic Hysterectomy](/treatments/laparoscopic-hysterectomy-indore): Total laparoscopic hysterectomy (TLH), usual stay 24–48 hours.
+- [Fibroid Treatment](/treatments/fibroid-treatment-indore): Medicines, laparoscopic myomectomy (uterus preserved), hysteroscopic removal.
+- [Ovarian Cyst Treatment](/treatments/ovarian-cyst-treatment-indore): Monitoring and ovary-sparing laparoscopic cystectomy.
+- [Endometriosis Treatment](/treatments/endometriosis-treatment-indore): Pain relief, hormonal therapy, laparoscopic excision of chocolate cysts.
+- [Ectopic Pregnancy Treatment](/treatments/ectopic-pregnancy-treatment-indore): Medicine or laparoscopic surgery; 24x7 emergency at Kokilaben Hospital.
+- [Normal & Painless Delivery](/treatments/normal-delivery-indore): Epidural, VBAC assessment, C-section when needed, Level-III NICU.
+- [IUI Treatment](/treatments/iui-treatment-indore): Ovulation tracking and intrauterine insemination.
+- [Uterine Prolapse Treatment](/treatments/uterine-prolapse-treatment-indore): Pelvic floor care, pessary, laparoscopic sacrocolpopexy.
+
+## Clinic Locations
+- [Gynecologist in Vijay Nagar, Indore](/locations/gynecologist-vijay-nagar-indore): Women's Care Clinic, Satya Sai Chouraha.
+- [Gynecologist in Nipania, Indore](/locations/gynecologist-nipania-indore): Kokilaben Dhirubhai Ambani Hospital.
+- Patients also travel from Dewas, Ujjain, Dhar, Khargone, Mhow and Pithampur.
+- [हिंदी में जानकारी](/hi): Hindi overview of services, clinics and FAQs.
+
+## More
 - [Articles & Clinical Reflections](/articles): Educational guides & personal clinical reflections by Dr. Sunita Chouhan.
 - [Patient Info & FAQs](/patient-info): Timings, fee guidance, preparation checklist & FAQs.
 - [Contact & Appointments](/contact): Clinic addresses and consultation requests.

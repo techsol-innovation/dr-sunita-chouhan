@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SPECIALIZATIONS } from "@/data/doctor-data";
 import { ARTICLES } from "@/data/articles-data";
+import { LOCATION_PAGES, TREATMENTS } from "@/data/treatments-data";
 import { canonicalUrl } from "@/lib/seo-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -40,5 +41,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.84,
   }));
 
-  return [...staticEntries, ...specialtyEntries, ...articleEntries];
+  const pageDate = new Date("2026-12-14");
+  const treatmentEntries: MetadataRoute.Sitemap = TREATMENTS.map((t) => ({
+    url: canonicalUrl(`/treatments/${t.slug}`),
+    lastModified: pageDate,
+    changeFrequency: "monthly",
+    priority: 0.86,
+  }));
+  const locationEntries: MetadataRoute.Sitemap = LOCATION_PAGES.map((l) => ({
+    url: canonicalUrl(`/locations/${l.slug}`),
+    lastModified: pageDate,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+  const hindiEntry: MetadataRoute.Sitemap = [
+    {
+      url: canonicalUrl("/hi"),
+      lastModified: pageDate,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+  ];
+
+  return [
+    ...staticEntries,
+    ...specialtyEntries,
+    ...treatmentEntries,
+    ...locationEntries,
+    ...hindiEntry,
+    ...articleEntries,
+  ];
 }

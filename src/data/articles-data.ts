@@ -60,9 +60,9 @@ export const ARTICLES: ArticleItem[] = [
     publishedDate: "2026-12-01",
     readTime: "6 min read",
     seoTitle:
-      "Laparoscopic vs Open Fibroid & Hysterectomy Surgery in Indore | Dr. Sunita Chouhan",
+      "Laparoscopic vs Open Hysterectomy | Dr. Sunita Chouhan",
     seoDescription:
-      "Clinical comparison of laparoscopic myomectomy and TLH vs open surgery—blood loss, 24-48 hr hospital stay, scarring, and recovery timelines explained by Dr. Sunita Chouhan (F.MAS, Indore).",
+      "Laparoscopic vs open fibroid surgery & hysterectomy: blood loss, 24–48 hr stay, scars and recovery explained by Dr. Sunita Chouhan (F.MAS), Indore.",
     keywords: [
       "Laparoscopic vs Open Myomectomy Indore",
       "Total Laparoscopic Hysterectomy Recovery Time",
@@ -164,9 +164,9 @@ export const ARTICLES: ArticleItem[] = [
     publishedDate: "2026-12-03",
     readTime: "4 min read",
     seoTitle:
-      "Dr. Sunita Chouhan Reflections | Compassionate Gynecology Care in Indore",
+      "Listening Before Prescribing | Dr. Sunita Chouhan",
     seoDescription:
-      "Dr. Sunita Chouhan shares personal reflections from 25+ years of obstetrics, gynecology, and laparoscopic practice in Indore—why patient empathy matters as much as surgical skill.",
+      "22+ years of gynaecology in Indore taught Dr. Sunita Chouhan why listening to a patient matters as much as surgical skill. A personal reflection.",
     keywords: [
       "Dr. Sunita Chouhan Thoughts",
       "Empathetic Gynecologist Indore",
@@ -174,7 +174,7 @@ export const ARTICLES: ArticleItem[] = [
       "Patient Centered Obstetrics Indore",
     ],
     quickAnswer:
-      "Across 25+ years in obstetrics and gynaecology, Dr. Sunita Chouhan has observed that many complex clinical delays stem not from lack of technology, but from rushed consultations where women hesitate to share subtle symptoms. Unhurried listening builds diagnostic accuracy, prevents unnecessary interventions, and restores emotional safety.",
+      "Across 22+ years in obstetrics and gynaecology, Dr. Sunita Chouhan has observed that many complex clinical delays stem not from lack of technology, but from rushed consultations where women hesitate to share subtle symptoms. Unhurried listening builds diagnostic accuracy, prevents unnecessary interventions, and restores emotional safety.",
     keyTakeaways: [
       "Women often normalize pelvic pain, heavy bleeding, or emotional fatigue for years before speaking up.",
       "Five uninterrupted minutes of empathetic listening frequently reveals clues missed on a 10-page blood panel.",
@@ -223,9 +223,9 @@ export const ARTICLES: ArticleItem[] = [
     publishedDate: "2026-12-05",
     readTime: "6 min read",
     seoTitle:
-      "Asthma & High-Risk Pregnancy Care in Indore | Dr. Sunita Chouhan",
+      "Asthma in Pregnancy: Is It Safe? | Dr. Sunita Chouhan",
     seoDescription:
-      "Can you use asthma inhalers during pregnancy? Learn safe high-risk pregnancy monitoring, inhaler guidelines & Level-III NICU care in Indore with Dr. Sunita Chouhan.",
+      "Can you use asthma inhalers in pregnancy? Safe high-risk pregnancy monitoring and NICU backup in Indore, explained by Dr. Sunita Chouhan.",
     keywords: [
       "Asthma During Pregnancy Safe Inhalers",
       "High Risk Pregnancy Doctor Indore",
@@ -287,9 +287,9 @@ export const ARTICLES: ArticleItem[] = [
     publishedDate: "2026-12-06",
     readTime: "5 min read",
     seoTitle:
-      "Ovarian Cancer Early Symptoms & Screening Guide | Dr. Sunita Chouhan Indore",
+      "Ovarian Cancer: Early Signs & Screening | Dr. Sunita Chouhan",
     seoDescription:
-      "Learn early warning signs of ovarian cancer—persistent bloating, pelvic pressure, early fullness—and how transvaginal ultrasound & CA-125 work. Preventive women's care in Indore by Dr. Sunita Chouhan.",
+      "Early signs of ovarian cancer (bloating, pelvic pressure, early fullness) and how ultrasound & CA-125 screening work. By Dr. Sunita Chouhan, Indore.",
     keywords: [
       "Ovarian Cancer Early Symptoms India",
       "Persistent Bloating Gynecologist Indore",
@@ -334,7 +334,7 @@ export const ARTICLES: ArticleItem[] = [
     ],
     doctorPerspectiveQuote:
       "Awareness is not meant to create fear—it equips women to stop brushing aside persistent body signals as 'just routine gas' and seek calm clarity early.",
-    relatedSpecialtySlug: "menopause-preventive-care",
+    relatedSpecialtySlug: "preventive-screening",
     faqs: [
       {
         question: "Does an elevated CA-125 always mean ovarian cancer?",
@@ -354,9 +354,9 @@ export const ARTICLES: ArticleItem[] = [
     publishedDate: "2026-12-08",
     readTime: "5 min read",
     seoTitle:
-      "Menstrual Hygiene & Fertility-First PCOS Treatment in Indore | Dr. Sunita Chouhan",
+      "PCOS & Menstrual Hygiene Guide | Dr. Sunita Chouhan",
     seoDescription:
-      "Essential menstrual hygiene practices and evidence-based PCOS fertility guidance (lifestyle + first-line Letrozole) by Dr. Sunita Chouhan, Gynecologist in Indore.",
+      "Menstrual hygiene habits and evidence-based PCOS fertility care (lifestyle + Letrozole first) from Dr. Sunita Chouhan, gynaecologist in Indore.",
     keywords: [
       "Menstrual Hygiene Dos and Donts Gynecologist",
       "PCOS First Line Treatment Letrozole Indore",

@@ -23,7 +23,8 @@ export interface SpecializationItem {
     | "infertility"
     | "hysteroscopy"
     | "pcos"
-    | "menopause";
+    | "menopause"
+    | "preventive";
 }
 
 export interface CareerMilestone {
@@ -59,26 +60,122 @@ export interface FaqItem {
   answer: string;
 }
 
+// Source of verified profile facts:
+// https://indore.kokilabenhospital.com/professionals/sunitachouhan.html
 export const DOCTOR_PROFILE = {
   name: "Dr. Sunita Chouhan",
   credentials: "MBBS, MS (OB-GYN), F.MAS, FICOG",
+  tagline: "Obstetrician & Gynaecologist",
   roleTitle:
     "Obstetrician, Gynaecologist, Laparoscopic Surgeon & Infertility Specialist",
+  designation: "Lead Consultant, Obstetrics & Gynaecology",
   shortRole:
-    "Consultant, Obstetrics & Gynaecology • Kokilaben Dhirubhai Ambani Hospital, Indore",
-  experienceYears: 25,
+    "Lead Consultant, Obstetrics & Gynaecology • Kokilaben Dhirubhai Ambani Hospital, Indore",
+  departments: ["Mother & Child", "Gynaecology & Obstetrics"],
+  experienceYears: 22,
+  languages: ["English", "Hindi"],
+  mantra: "To do my best in serving humanity",
   rating: "4.8",
   ratingSource: "4.7–4.8★ verified ratings across Practo, Credihealth & Justdial",
-  memberships: ["FOGSI", "AMASI"],
+  memberships: [
+    "Life-time Member — Indian Medical Association (IMA)",
+    "Life-time Member — Indian Association of Gynaecological Endoscopists (IAGE)",
+    "Member — Federation of Obstetric & Gynaecological Societies of India (FOGSI)",
+    "Life-time Member — Indian Society for Assisted Reproduction (ISAR)",
+  ],
+  membershipShort: ["IMA", "IAGE", "FOGSI", "ISAR"],
   city: "Indore, Madhya Pradesh",
   phoneDisplay: "+91 98260 66765",
   phoneHref: "+919826066765",
   whatsappNumber: "919826066765",
+  hospitalHelplineDisplay: "+91-731-4811111",
+  hospitalHelplineHref: "+917314811111",
+  hospitalEmergencyDisplay: "+91-731-4811000",
+  hospitalEmergencyHref: "+917314811000",
+  // Not published on the hospital profile — fill in once confirmed.
+  email: "",
   consultationFeeRange: "₹1,000 approx. (KDAH Indore OPD; follow-ups ₹800–₹1,500)",
   signatureQuote: "Healthy Women, Healthy Families, A Healthier Society.",
   kdahOfficialPortal:
-    "https://www.kokilabenhospital.com/indore/",
+    "https://indore.kokilabenhospital.com/professionals/sunitachouhan.html",
+  kdahAppointmentPortal:
+    "https://indore.kokilabenhospital.com/patients/makeanappointment.html",
 } as const;
+
+// Add profile URLs here; icons with an empty url render without a link.
+export const SOCIAL_LINKS: {
+  id: "facebook" | "instagram" | "youtube" | "linkedin";
+  label: string;
+  url: string;
+}[] = [
+  { id: "facebook", label: "Facebook", url: "" },
+  { id: "instagram", label: "Instagram", url: "" },
+  { id: "youtube", label: "YouTube", url: "" },
+  { id: "linkedin", label: "LinkedIn", url: "" },
+];
+
+export const AREAS_OF_INTEREST = [
+  "Gynaec Laparoscopic Surgery",
+  "High-Risk Obstetrics",
+  "Infertility & Infertility-Enhancing Laparoscopic Surgery",
+  "Adolescent & Menopausal Counselling",
+  "Colposcopy",
+  "Cautery & Cryo Therapy",
+  "Cancer Screening",
+];
+
+export const PROCEDURES_PERFORMED = [
+  "Total Laparoscopic Hysterectomy (TLH)",
+  "Laparoscopic Myomectomy",
+  "Laparoscopic Ovarian Cystectomy",
+  "Laparoscopic Management of Ectopic Pregnancy",
+  "Diagnostic Hystero-Laparoscopy",
+  "Hysteroscopic Resection of Septum & Polyp",
+  "Hysteroscopic Tubal Cannulation",
+  "Laparoscopic Sacrocolpopexy",
+  "LSCS with Caesarean Hysterectomy",
+  "Normal Delivery, MTP & LTT",
+];
+
+export const RECOGNITIONS = [
+  { title: "Organizing Co-Chairperson", event: "AMASICON 2013" },
+  { title: "Organizing Team Member", event: "AICOG 2022" },
+  { title: "Treasurer", event: "IOGS 2022–2023" },
+  {
+    title: "Honours for Health Camps",
+    event: "Organized with Apollo Hospital, Indore",
+  },
+];
+
+export const EDUCATION = [
+  { degree: "MBBS", institute: "M.G.M. Medical College, Indore", year: "1996" },
+  {
+    degree: "MS — Obstetrics & Gynaecology",
+    institute: "G.R. Medical College, Gwalior",
+    year: "2001",
+  },
+  {
+    degree: "Infertility Training",
+    institute: "Niles & Aakar IVF Center, Mumbai",
+    year: "June 2007",
+  },
+  {
+    degree: "Advanced Laparoscopy & Hysteroscopy",
+    institute:
+      "Cochin Gynecological Endoscopic & Infertility Training Center, Paul's Hospital, Cochin",
+    year: "May 2007",
+  },
+  {
+    degree: "Ultrasonography Training (PCPNDT Registered)",
+    institute: "Sodani Diagnostic Center, Indore",
+    year: "",
+  },
+  {
+    degree: "F.MAS — Fellowship in Minimal Access Surgery",
+    institute: "AMASICON",
+    year: "2014",
+  },
+];
 
 export const CLINIC_LOCATIONS: ClinicLocation[] = [
   {
@@ -128,7 +225,7 @@ export const SPECIALIZATIONS: SpecializationItem[] = [
     aeoQuickAnswer:
       "Dr. Sunita Chouhan (MBBS, MS, F.MAS, FICOG) performs advanced minimally invasive gynaec laparoscopic surgeries in Indore—including Total Laparoscopic Hysterectomy (TLH), laparoscopic fibroid myomectomy, ovarian cystectomy, endometriosis excision, and ectopic pregnancy management—allowing most patients to return home within 1 to 2 days with minimal pain and scarring.",
     description:
-      "Trained at Paul's Hospital (Cochin) and holding a Fellowship in Minimal Access Surgery (F.MAS), Dr. Sunita Chouhan brings over 25 years of experience to complex keyhole gynaecological surgeries. Minimally invasive techniques replace large abdominal cuts with precision micro-instruments, preserving healthy tissue and accelerating healing.",
+      "Trained at Paul's Hospital (Cochin) and holding a Fellowship in Minimal Access Surgery (F.MAS), Dr. Sunita Chouhan brings over 22 years of experience to complex keyhole gynaecological surgeries. Minimally invasive techniques replace large abdominal cuts with precision micro-instruments, preserving healthy tissue and accelerating healing.",
     clinicalFacts: [
       "3 to 4 tiny keyhole incisions instead of large open abdominal cuts",
       "Significantly lower intraoperative blood loss and post-operative pain",
@@ -160,9 +257,9 @@ export const SPECIALIZATIONS: SpecializationItem[] = [
     recoveryNote: "24–48 hr hospital stay • Minimal scarring",
     idealFor: "Uterine fibroids, ovarian cysts, endometriosis, adenomyosis",
     seoTitle:
-      "Best Gynaec Laparoscopic Surgeon in Indore | Dr. Sunita Chouhan (F.MAS)",
+      "Laparoscopic Surgeon in Indore | Dr. Sunita Chouhan",
     seoDescription:
-      "Minimally invasive Total Laparoscopic Hysterectomy (TLH), fibroid myomectomy, ovarian cyst & endometriosis surgery in Indore by Dr. Sunita Chouhan (MBBS, MS, F.MAS, FICOG) at Kokilaben Hospital.",
+      "Laparoscopic hysterectomy, fibroid, ovarian cyst & endometriosis surgery in Indore by Dr. Sunita Chouhan (F.MAS), Kokilaben Hospital. 24–48 hr stay.",
     keywords: [
       "Laparoscopic Surgeon Indore",
       "Total Laparoscopic Hysterectomy Indore",
@@ -227,9 +324,9 @@ export const SPECIALIZATIONS: SpecializationItem[] = [
     recoveryNote: "24×7 Labor Suites & Level-III NICU Support",
     idealFor: "GDM, hypertension, twin pregnancies, asthma, prior pregnancy loss",
     seoTitle:
-      "High-Risk Pregnancy Specialist in Indore | Dr. Sunita Chouhan",
+      "High-Risk Pregnancy Doctor in Indore | Dr. Sunita Chouhan",
     seoDescription:
-      "Trusted high-risk pregnancy, painless normal delivery, gestational diabetes & cesarean care at Kokilaben Hospital Indore by Dr. Sunita Chouhan (MBBS, MS, FICOG).",
+      "High-risk pregnancy care, normal & painless delivery, gestational diabetes and C-section at Kokilaben Hospital Indore by Dr. Sunita Chouhan, 22+ yrs.",
     keywords: [
       "High Risk Pregnancy Doctor Indore",
       "Best Obstetrician Indore",
@@ -292,9 +389,9 @@ export const SPECIALIZATIONS: SpecializationItem[] = [
     recoveryNote: "Stepwise ethical protocols • Clarity at every stage",
     idealFor: "PCOS subfertility, tubal block, endometriosis, recurrent implantation failure",
     seoTitle:
-      "Infertility Specialist & Fertility Laparoscopy in Indore | Dr. Sunita Chouhan",
+      "Infertility Specialist in Indore | Dr. Sunita Chouhan",
     seoDescription:
-      "Ethical infertility diagnosis, PCOS ovulation induction, IUI & fertility-enhancing laparoscopic surgery in Indore by Dr. Sunita Chouhan.",
+      "Infertility treatment in Indore: PCOS ovulation induction, IUI and fertility-enhancing laparoscopy by Dr. Sunita Chouhan at Kokilaben Hospital.",
     keywords: [
       "Infertility Specialist Indore",
       "Fertility Doctor Vijay Nagar Indore",
@@ -357,9 +454,9 @@ export const SPECIALIZATIONS: SpecializationItem[] = [
     recoveryNote: "Day-care procedure • Zero external scars",
     idealFor: "Heavy bleeding, endometrial polyps, uterine septum, recurrent miscarriage",
     seoTitle:
-      "Hysteroscopy Specialist in Indore | Scarless Uterine Care — Dr. Sunita Chouhan",
+      "Hysteroscopy Specialist in Indore | Dr. Sunita Chouhan",
     seoDescription:
-      "Diagnostic and operative hysteroscopy in Indore for uterine polyps, fibroids, septum & abnormal bleeding by Dr. Sunita Chouhan (F.MAS, FICOG).",
+      "Diagnostic & operative hysteroscopy in Indore for polyps, fibroids, septum and abnormal bleeding, day-care with no cuts. Dr. Sunita Chouhan (F.MAS).",
     keywords: [
       "Hysteroscopy Indore",
       "Uterine Polyp Removal Indore",
@@ -412,9 +509,9 @@ export const SPECIALIZATIONS: SpecializationItem[] = [
     recoveryNote: "Sustainable hormonal rhythm & preventive wellness",
     idealFor: "PCOS, irregular periods, heavy bleeding, adolescent cycle concerns",
     seoTitle:
-      "PCOS & Menstrual Health Specialist in Indore | Dr. Sunita Chouhan",
+      "PCOS & Irregular Periods Doctor Indore | Dr. Sunita Chouhan",
     seoDescription:
-      "Comprehensive PCOS management, irregular period treatment, heavy bleeding & adolescent gynaecology in Indore by Dr. Sunita Chouhan.",
+      "PCOS, irregular periods, heavy bleeding and teen gynaecology care in Indore by Dr. Sunita Chouhan, Kokilaben Hospital & Women's Care Clinic.",
     keywords: [
       "PCOS Doctor in Indore",
       "Irregular Periods Specialist Indore",
@@ -432,20 +529,74 @@ export const SPECIALIZATIONS: SpecializationItem[] = [
   },
   {
     slug: "menopause-preventive-care",
-    title: "Menopause & Preventive Screening",
-    shortTitle: "Preventive & Menopause",
-    subtitle: "Colposcopy, Cancer Screening & Midlife Care",
+    title: "Menopause & Midlife Care",
+    shortTitle: "Menopause Care",
+    subtitle: "Calm Support Through Every Transition",
     tagline:
-      "Proactive cervical, ovarian & breast wellness alongside calm menopausal support.",
+      "Gentle, evidence-based counselling for perimenopause, menopause and beyond.",
     aeoQuickAnswer:
-      "Dr. Sunita Chouhan offers preventive women's health screening in Indore—including Pap smears, HPV DNA testing, colposcopy, ovarian cancer awareness screening, and perimenopause/menopause symptom management at Kokilaben Hospital & Women's Care Clinic.",
+      "Dr. Sunita Chouhan offers menopausal counselling in Indore—managing hot flashes, sleep disruption, mood changes, post-menopausal bleeding checks and bone/heart health planning at Kokilaben Hospital & Women's Care Clinic.",
     description:
-      "Preventive gynecology protects women decades before symptoms escalate. Trained in colposcopy and actively advocating ovarian and cervical cancer awareness, Dr. Chouhan guides women aged 35+ through structured annual screening, perimenopausal transitions, bone health protection, and pelvic floor care.",
+      "Menopause is a natural transition, but its symptoms can disrupt sleep, mood, bone strength and quality of life. Dr. Chouhan provides adolescent and menopausal counselling, helping women in their 40s and 50s understand their bodies and choose safe, individualized treatment.",
     clinicalFacts: [
-      "Liquid-based cytology (Pap smear) & HPV co-testing for cervical protection",
-      "Colposcopy evaluation for abnormal screening findings",
+      "Individualized perimenopause & menopause symptom management",
+      "Evaluation of post-menopausal bleeding and pelvic symptoms",
+      "Bone, heart & metabolic health planning for midlife women",
+      "Pelvic floor and prolapse assessment, including laparoscopic sacrocolpopexy when needed",
+    ],
+    procedures: [
+      {
+        name: "Perimenopause & Menopause Clinic",
+        detail:
+          "Managing hot flashes, sleep disruption, mood shifts, and post-menopausal bleeding checks.",
+      },
+      {
+        name: "Pelvic Organ Prolapse Care",
+        detail:
+          "Assessment and minimally invasive repair, including laparoscopic sacrocolpopexy.",
+      },
+      {
+        name: "Midlife Wellness Review",
+        detail:
+          "Bone density, cardiovascular risk and hormonal health review with a clear long-term plan.",
+      },
+    ],
+    recoveryNote: "Personalized counselling • Long-term wellness",
+    idealFor: "Women 40+, perimenopause, post-menopausal bleeding, prolapse",
+    seoTitle: "Menopause Specialist in Indore | Dr. Sunita Chouhan",
+    seoDescription:
+      "Menopause care in Indore: hot flashes, post-menopausal bleeding and prolapse treatment by Dr. Sunita Chouhan (MS, F.MAS, FICOG), Kokilaben Hospital.",
+    keywords: [
+      "Menopause Doctor Indore",
+      "Menopause Specialist Kokilaben Indore",
+      "Post Menopausal Bleeding Indore",
+      "Prolapse Surgery Indore",
+    ],
+    faqs: [
+      {
+        question: "When should I see a gynaecologist for menopause symptoms?",
+        answer:
+          "If hot flashes, sleep problems or mood changes affect daily life, or if you have any bleeding after menopause, book a consultation. Post-menopausal bleeding should always be evaluated promptly.",
+      },
+    ],
+    iconKey: "menopause",
+  },
+  {
+    slug: "preventive-screening",
+    title: "Preventive Women's Health & Screening",
+    shortTitle: "Preventive Women's Health",
+    subtitle: "Colposcopy, Cryo/Cautery & Cancer Screening",
+    tagline:
+      "Early detection of cervical and ovarian disease—long before symptoms appear.",
+    aeoQuickAnswer:
+      "Dr. Sunita Chouhan provides preventive gynaecological screening in Indore—Pap smear, HPV testing, colposcopy, cryo therapy and cauterization, and ovarian cancer awareness screening.",
+    description:
+      "Preventive gynaecology protects women decades before problems escalate. With a special interest in colposcopy and cancer screening, Dr. Chouhan guides women through structured screening and treats pre-cancerous cervical changes early with cryo therapy or cautery.",
+    clinicalFacts: [
+      "Pap smear & HPV co-testing for cervical protection",
+      "Colposcopy evaluation for abnormal screening results",
+      "Cryo therapy & cauterization for cervical lesions",
       "Structured assessment of persistent bloating/pelvic signs for ovarian safety",
-      "Individualized perimenopause & bone/cardiovascular transition guidance",
     ],
     procedures: [
       {
@@ -454,26 +605,26 @@ export const SPECIALIZATIONS: SpecializationItem[] = [
           "Early detection of pre-invasive cervical changes through Pap, HPV DNA, and magnified colposcopy.",
       },
       {
-        name: "Perimenopause & Menopause Clinic",
+        name: "Cryo Therapy & Cauterization",
         detail:
-          "Managing hot flashes, sleep disruption, mood shifts, and post-menopausal bleeding checks.",
+          "Simple OPD treatment of cervical erosion and early pre-cancerous lesions.",
       },
       {
-        name: "Ovarian & Preventive Annual Wellness",
+        name: "Ovarian & Annual Wellness Screening",
         detail:
           "Targeted transvaginal ultrasound, family-risk review, and preventive wellness checklists.",
       },
     ],
     recoveryNote: "Annual wellness protocol • Early detection focus",
-    idealFor: "Women 35+, perimenopause, post-menopausal checks, annual screening",
+    idealFor: "All women 21+, abnormal Pap results, family history of cancer",
     seoTitle:
-      "Menopause & Preventive Gynaecological Screening in Indore | Dr. Sunita Chouhan",
+      "Pap Smear & Colposcopy in Indore | Dr. Sunita Chouhan",
     seoDescription:
-      "Pap smear, HPV screening, colposcopy, ovarian cancer awareness & menopause management in Indore by Dr. Sunita Chouhan (FICOG).",
+      "Pap smear, HPV test, colposcopy, cryotherapy and ovarian cancer screening in Indore by Dr. Sunita Chouhan (FICOG) at Kokilaben Hospital.",
     keywords: [
-      "Menopause Doctor Indore",
       "Pap Smear & Colposcopy Indore",
       "Gynecological Cancer Screening Indore",
+      "Cervical Cancer Screening Indore",
       "Women Preventive Health Checkup Indore",
     ],
     faqs: [
@@ -483,7 +634,7 @@ export const SPECIALIZATIONS: SpecializationItem[] = [
           "Standard guidelines recommend starting cervical screening by age 21–25 with periodic Pap testing, transitioning to HPV DNA co-testing every 3–5 years based on age and risk factors.",
       },
     ],
-    iconKey: "menopause",
+    iconKey: "preventive",
   },
 ];
 
@@ -509,34 +660,54 @@ export const CAREER_MILESTONES: CareerMilestone[] = [
     badge: "MS (OB-GYN) • 2001",
   },
   {
+    id: "womens-care",
+    period: "2002 – Present",
+    institution: "Women's Care Clinic & Gynec Laparoscopic Center",
+    location: "Vijay Nagar, Indore",
+    role: "Consultant Obstetrician & Gynaecologist (Private Practice)",
+    details:
+      "Running her own private practice since 2002, offering antenatal care, gynaecological consultation, fertility counselling and laparoscopic surgical planning.",
+    badge: "Since 2002",
+  },
+  {
     id: "fellowships",
     period: "2007 – 2014",
     institution: "Mumbai, Cochin & Indore Specialist Centers",
-    location: "National Endoscopy & IVF Fellowships",
+    location: "Endoscopy, Infertility & Ultrasound Training",
     role: "F.MAS (2014) • FICOG • Infertility & Endoscopy Training",
     details:
-      "Completed specialized Infertility training at Niles & Aakar IVF Center (Mumbai, 2007), Advanced Laparoscopy & Hysteroscopy at Paul's Hospital (Cochin, 2007), Ultrasonography at Sodani Diagnostic Center (Indore), Fellowship in Minimal Access Surgery (F.MAS, 2014), and FICOG.",
+      "Infertility training at Niles & Aakar IVF Center, Mumbai (June 2007); Advanced Laparoscopy & Hysteroscopy at Paul's Hospital, Cochin (May 2007); Ultrasonography at Sodani Diagnostic Center, Indore (PCPNDT registered); Fellowship in Minimal Access Surgery (F.MAS, AMASICON 2014).",
     badge: "F.MAS • FICOG",
   },
   {
-    id: "leadership",
-    period: "Senior Leadership",
-    institution: "Synergy Hospital & Apollo Hospitals",
+    id: "synergy",
+    period: "Feb 2012 – Dec 2013",
+    institution: "Synergy Hospital",
     location: "Indore, Madhya Pradesh",
-    role: "Ex-Head (Gynae Laparoscopy, High-Risk OB & Infertility) • Senior Consultant",
+    role: "Senior Consultant & Head — Gynae Laparoscopic Surgery, High-Risk Obstetrics & Infertility Unit",
     details:
-      "Served as Head of the Gynae Laparoscopic Surgery, High-Risk Obstetric & Infertility Unit at Synergy Hospital and Senior Consultant at Apollo Hospitals, Indore.",
-    badge: "Apollo & Synergy",
+      "Headed the unit for gynaecological laparoscopic surgery, high-risk obstetrics and infertility.",
+    badge: "Head of Unit",
+  },
+  {
+    id: "apollo",
+    period: "Jan 2014 – Aug 2020",
+    institution: "Apollo Hospital",
+    location: "Indore, Madhya Pradesh",
+    role: "Senior Consultant — Obstetrics & Gynaecology",
+    details:
+      "Served as Senior Consultant and received honours for organizing health camps in different cities with Apollo Hospital, Indore.",
+    badge: "Senior Consultant",
   },
   {
     id: "kdah",
-    period: "Present Practice",
-    institution: "Kokilaben Dhirubhai Ambani Hospital & Women's Care Clinic",
-    location: "Nipania & Vijay Nagar, Indore",
-    role: "Consultant (Mother & Child Care) & Lead Gynaec Laparoscopic Surgeon",
+    period: "Present",
+    institution: "Kokilaben Dhirubhai Ambani Hospital",
+    location: "Nipania, Indore",
+    role: "Lead Consultant — Obstetrics & Gynaecology (Mother & Child)",
     details:
-      "Leading compassionate obstetrics, minimally invasive keyhole surgeries, and infertility care at Kokilaben Hospital Indore alongside private consultations at Women's Care Clinic, Vijay Nagar.",
-    badge: "Current Practice",
+      "Performs advanced gynae laparoscopic surgery (TLH, ovarian cystectomy, myomectomy, ectopic pregnancy), diagnostic & operative hysteroscopy, and manages high-risk obstetric cases.",
+    badge: "Current",
   },
 ];
 
@@ -557,7 +728,7 @@ export const VERIFIED_TRUST_HIGHLIGHTS = [
     title: "Minimal Access Surgical Expertise",
     detail:
       "F.MAS & Cochin-trained mastery in delicate laparoscopic procedures enabling faster recovery, minimal pain, and shorter hospital stays.",
-    tag: "FOGSI & AMASI Member",
+    tag: "FOGSI • IAGE • ISAR Member",
   },
 ];
 

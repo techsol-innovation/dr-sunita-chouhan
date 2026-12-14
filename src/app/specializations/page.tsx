@@ -7,10 +7,9 @@ import { BookingTriggerButton } from "@/components/BookingTriggerButton";
 import { canonicalUrl } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title:
-    "Gynaecology, Laparoscopic & Infertility Specializations in Indore",
+  title: "Gynae Treatments & Surgery in Indore",
   description:
-    "Explore dedicated obstetric, gynaec laparoscopic surgery, high-risk pregnancy, infertility, hysteroscopy, PCOS & preventive screening services offered by Dr. Sunita Chouhan in Indore.",
+    "Laparoscopic surgery, high-risk pregnancy, infertility, hysteroscopy, PCOS, menopause and cancer screening in Indore by Dr. Sunita Chouhan.",
   alternates: { canonical: canonicalUrl("/specializations") },
 };
 

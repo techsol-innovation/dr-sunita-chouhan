@@ -4,10 +4,9 @@ import { ArticlesBrowser } from "@/components/ArticlesBrowser";
 import { canonicalUrl } from "@/lib/seo-config";
 
 export const metadata: Metadata = {
-  title:
-    "Women's Health Articles & Clinical Reflections | Dr. Sunita Chouhan Indore",
+  title: "Women's Health Articles",
   description:
-    "Evidence-based patient guides and personal clinical reflections by Dr. Sunita Chouhan (MBBS, MS, F.MAS, FICOG) on laparoscopic fibroid surgery, high-risk pregnancy, ovarian screening, menstrual hygiene & PCOS care.",
+    "Patient guides by Dr. Sunita Chouhan, gynecologist in Indore: laparoscopic surgery, high-risk pregnancy, PCOS, menstrual health and cancer screening.",
   alternates: { canonical: canonicalUrl("/articles") },
 };
 

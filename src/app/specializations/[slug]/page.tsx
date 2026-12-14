@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Clock, Stethoscope } from "lucide-react";
 import { DOCTOR_PROFILE, SPECIALIZATIONS } from "@/data/doctor-data";
 import { ARTICLES } from "@/data/articles-data";
+import { TREATMENTS } from "@/data/treatments-data";
 import { BookingTriggerButton } from "@/components/BookingTriggerButton";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { SpecializationJsonLd } from "@/components/seo/JsonLd";
-import { canonicalUrl } from "@/lib/seo-config";
+import { canonicalUrl, OG_IMAGES, twitterCard } from "@/lib/seo-config";
 
 export function generateStaticParams() {
   return SPECIALIZATIONS.map((spec) => ({ slug: spec.slug }));
@@ -23,7 +25,8 @@ export async function generateMetadata({
   if (!spec) return {};
 
   return {
-    title: spec.seoTitle,
+    // seoTitle already carries the doctor's name, so skip the layout template.
+    title: { absolute: spec.seoTitle },
     description: spec.seoDescription,
     keywords: spec.keywords,
     alternates: { canonical: canonicalUrl(`/specializations/${spec.slug}`) },
@@ -32,11 +35,61 @@ export async function generateMetadata({
       description: spec.seoDescription,
       url: canonicalUrl(`/specializations/${spec.slug}`),
       type: "article",
+      images: OG_IMAGES,
     },
+    twitter: twitterCard(spec.seoTitle, spec.seoDescription),
   };
 }
 
-export default async function SpecializationDetailPage({
+/**
+ * The page itself never awaits `params`: the article frame and back link form
+ * a shell shared by every specialization link (instant navigation), and the
+ * slug-specific content streams in inside <Suspense>.
+ */
+export default function SpecializationDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <article className="bg-alabaster py-14 sm:py-20">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <Suspense fallback={<SpecializationSkeleton />}>
+          <SpecializationDetails params={params} />
+        </Suspense>
+
+        <div className="mt-14 pt-8 border-t border-emerald-teal/10">
+          <Link
+            href="/specializations"
+            className="inline-flex items-center gap-2 font-sans text-sm font-medium text-emerald-teal hover:text-rose-terracotta"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to all specializations</span>
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function SpecializationSkeleton() {
+  return (
+    <div aria-hidden="true" className="animate-pulse">
+      <div className="mb-8 h-3 w-56 rounded-full bg-emerald-teal/10" />
+      <div className="h-3 w-40 rounded-full bg-rose-terracotta/20" />
+      <div className="mt-4 h-12 w-3/4 rounded-2xl bg-emerald-teal/10" />
+      <div className="mt-5 h-4 w-full rounded-full bg-emerald-teal/8" />
+      <div className="mt-2 h-4 w-5/6 rounded-full bg-emerald-teal/8" />
+      <div className="mt-10 h-32 rounded-[24px] bg-white" />
+      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="h-56 rounded-[24px] bg-ivory-card" />
+        <div className="h-56 rounded-[24px] bg-sage-card" />
+      </div>
+    </div>
+  );
+}
+
+async function SpecializationDetails({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -49,13 +102,16 @@ export default async function SpecializationDetailPage({
   const relatedArticles = ARTICLES.filter(
     (a) => a.relatedSpecialtySlug === spec.slug
   );
+  const relatedTreatments = TREATMENTS.filter(
+    (t) => t.specialtySlug === spec.slug
+  );
 
   return (
     <>
       <SpecializationJsonLd spec={spec} />
 
-      <article className="bg-alabaster py-14 sm:py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div>
+        <div>
           <nav
             aria-label="Breadcrumb"
             className="mb-8 flex items-center gap-2 font-sans text-xs text-ink-muted"
@@ -169,6 +225,26 @@ export default async function SpecializationDetailPage({
             </div>
           </section>
 
+          {/* Dedicated treatment pages under this specialization */}
+          {relatedTreatments.length > 0 && (
+            <section className="mt-14">
+              <h2 className="font-serif text-3xl text-emerald-teal">
+                Treatments in Indore
+              </h2>
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {relatedTreatments.map((t) => (
+                  <Link
+                    key={t.slug}
+                    href={`/treatments/${t.slug}`}
+                    className="rounded-2xl border border-emerald-teal/10 bg-white px-5 py-4 font-serif text-lg text-emerald-teal transition-colors hover:border-rose-terracotta/40 hover:text-rose-terracotta"
+                  >
+                    {t.shortName} →
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* FAQs */}
           {spec.faqs.length > 0 && (
             <section className="mt-14">
@@ -203,18 +279,8 @@ export default async function SpecializationDetailPage({
               </div>
             </section>
           )}
-
-          <div className="mt-14 pt-8 border-t border-emerald-teal/10">
-            <Link
-              href="/specializations"
-              className="inline-flex items-center gap-2 font-sans text-sm font-medium text-emerald-teal hover:text-rose-terracotta"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span>Back to all specializations</span>
-            </Link>
-          </div>
         </div>
-      </article>
+      </div>
     </>
   );
 }

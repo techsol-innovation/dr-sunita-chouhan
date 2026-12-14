@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Minus, Plus } from "lucide-react";
+import { useState } from "react";
+import { Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface FaqEntry {
@@ -54,29 +53,40 @@ export function FaqAccordion({ items }: { items: FaqEntry[] }) {
                     : "border-emerald-teal/15 text-emerald-teal"
                 )}
               >
-                {isOpen ? (
-                  <Minus className="h-3.5 w-3.5" />
-                ) : (
-                  <Plus className="h-3.5 w-3.5" />
-                )}
+                {/* One icon: the plus turns into a minus */}
+                <span className="relative block h-3.5 w-3.5">
+                  <Minus className="absolute inset-0 h-3.5 w-3.5" />
+                  <Minus
+                    className={cn(
+                      "absolute inset-0 h-3.5 w-3.5 transition-transform duration-300",
+                      isOpen ? "rotate-0" : "rotate-90"
+                    )}
+                  />
+                </span>
               </span>
             </button>
 
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <div className="border-t border-emerald-teal/8 px-6 pt-3 pb-5 font-sans text-sm leading-relaxed text-ink-secondary">
-                    {item.answer}
-                  </div>
-                </motion.div>
+            {/* Every answer stays in the HTML (search engines and AI crawlers
+                read it); closed panels collapse to zero height via grid rows. */}
+            <div
+              inert={!isOpen}
+              className={cn(
+                "grid transition-[grid-template-rows,opacity] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               )}
-            </AnimatePresence>
+            >
+              <div className="overflow-hidden">
+                {/* The answer slides up a little as the panel opens */}
+                <div
+                  className={cn(
+                    "border-t border-emerald-teal/8 px-6 pt-3 pb-5 font-sans text-sm leading-relaxed text-ink-secondary transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isOpen ? "translate-y-0" : "translate-y-3"
+                  )}
+                >
+                  {item.answer}
+                </div>
+              </div>
+            </div>
           </div>
         );
       })}

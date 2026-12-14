@@ -1,69 +1,24 @@
 @import "tailwindcss";
 
-/* Self-hosted Fontshare Typefaces */
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Clash Display";
-  src: url("/fonts/clash-display-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Clash Display";
-  src: url("/fonts/clash-display-600.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Clash Display";
-  src: url("/fonts/clash-display-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
+/* Theme: deep teal + rose + blush cream (fonts loaded via next/font in layout.tsx) */
 :root {
-  --bg-alabaster: #faf7f4;
-  --bg-linen: #f4efe9;
-  --bg-sage-mist: #edf0ec;
-  --bg-blush-whisper: #f7eceb;
-  --accent-emerald-teal: #153c3b;
-  --accent-emerald-deep: #0d2928;
-  --accent-rose-terracotta: #b86872;
-  --accent-rose-hover: #a2555f;
-  --accent-rose-soft: #f2dfe0;
-  --accent-champagne: #c4a47a;
-  --text-primary: #143332;
-  --text-secondary: #4a5a59;
-  --text-muted: #728180;
-  --border-hairline: rgba(21, 60, 59, 0.1);
+  --bg-alabaster: #fbf6f2;
+  --bg-linen: #f6eee8;
+  --bg-sage-mist: #edf3ef;
+  --bg-blush-whisper: #fbe9e7;
+  --bg-blush-strong: #f4d6d4;
+  --accent-emerald-teal: #1f4e4e;
+  --accent-emerald-deep: #163c3c;
+  --accent-rose-terracotta: #d0707a;
+  --accent-rose-hover: #bb5d67;
+  --accent-rose-soft: #f6dcdb;
+  --accent-sage: #5e9480;
+  --accent-sage-soft: #dce9e2;
+  --accent-champagne: #c9a97e;
+  --text-primary: #1f3b3b;
+  --text-secondary: #4a5857;
+  --text-muted: #77817f;
+  --border-hairline: rgba(31, 78, 78, 0.1);
 }
 
 @theme inline {
@@ -71,33 +26,127 @@
   --color-ivory-card: var(--bg-linen);
   --color-sage-card: var(--bg-sage-mist);
   --color-blush-card: var(--bg-blush-whisper);
+  --color-blush-strong: var(--bg-blush-strong);
   --color-emerald-teal: var(--accent-emerald-teal);
   --color-emerald-deep: var(--accent-emerald-deep);
   --color-rose-terracotta: var(--accent-rose-terracotta);
   --color-rose-hover: var(--accent-rose-hover);
   --color-rose-soft: var(--accent-rose-soft);
+  --color-sage: var(--accent-sage);
+  --color-sage-soft: var(--accent-sage-soft);
   --color-champagne: var(--accent-champagne);
   --color-ink-primary: var(--text-primary);
   --color-ink-secondary: var(--text-secondary);
   --color-ink-muted: var(--text-muted);
 
-  --font-serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
-  --font-editorial: "Cormorant Garamond", "Instrument Serif", Georgia, serif;
-  --font-display: "Clash Display", "Satoshi", system-ui, sans-serif;
-  --font-sans: "Satoshi", system-ui, sans-serif;
-  --font-body: "Satoshi", system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-editorial: var(--font-playfair), Georgia, serif;
+  --font-display: var(--font-dm-sans), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-script: var(--font-caveat), "Segoe Script", cursive;
 }
-
 html {
   background-color: var(--bg-alabaster);
   color: var(--text-primary);
   scroll-behavior: auto;
 }
 
+/* Logo intro (see LogoIntro.tsx). The decision script sets html[data-intro]
+   before paint; layers start hidden so nothing flashes before GSAP runs. */
+html:not([data-intro="play"]) #site-intro { display: none; }
+html[data-intro="play"] { overflow: hidden; }
+html[data-intro="play"] [data-brand-mark] { opacity: 0; }
+html[data-intro="done"] [data-brand-mark] { transition: opacity 0.35s ease; }
+#site-intro {
+  /* Failsafe: if the script never runs, the stage gets out of the way. */
+  animation: intro-failsafe 0.4s ease 6s forwards;
+}
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
+.intro-layer { visibility: hidden; }
+.intro-crescent {
+  --sweep: 0deg;
+  /* Sweep starts at the crescent's lower tip and runs round to its top. */
+  -webkit-mask-image: conic-gradient(from 150deg at 50% 50%, #000 var(--sweep), transparent calc(var(--sweep) + 1deg));
+  mask-image: conic-gradient(from 150deg at 50% 50%, #000 var(--sweep), transparent calc(var(--sweep) + 1deg));
+}
+.intro-figure {
+  --reveal: 0%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--reveal) - 25%), transparent var(--reveal));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--reveal) - 25%), transparent var(--reveal));
+}
+.intro-leaf { transform-origin: 60% 96%; }   /* the leaf's stem tip */
+.intro-cross { transform-origin: 89% 26%; }  /* the plus sign's centre */
+
+/* Scene elements wait hidden for their GSAP entrance (only when motion is on).
+   Failsafe: if scripts never run, they show up on their own after a while. */
+html[data-motion="on"] .scene-in {
+  visibility: hidden;
+  animation: scene-failsafe 0s linear 9s forwards;
+}
+@keyframes scene-failsafe { to { visibility: visible; } }
+
+/* Small heart that beats like a pulse: lub-dub, then rest. */
+@keyframes heartbeat {
+  0%, 40%, 100% { transform: scale(1); }
+  10% { transform: scale(1.28); }
+  20% { transform: scale(1); }
+  30% { transform: scale(1.18); }
+}
+html[data-motion="on"] .heartbeat {
+  animation: heartbeat 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Specialization icons give a little wiggle on hover. */
+@keyframes icon-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg) scale(1.08); }
+  50% { transform: rotate(9deg) scale(1.08); }
+  75% { transform: rotate(-5deg); }
+}
+html[data-motion="on"] .group:hover .icon-wiggle > svg {
+  animation: icon-wiggle 0.7s ease-in-out;
+}
+
+/* Reviews row: the list is rendered twice and slides left to right by half its
+   width, so the loop is seamless. Hover or keyboard focus pauses it. */
+@keyframes marquee-ltr {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.marquee-track {
+  animation: marquee-ltr var(--marquee-duration, 70s) linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+}
+
+/* Large monitors and TVs (32"–42"+): the layout is designed up to 1600px wide,
+   so scale the whole page up instead of leaving it small in the middle.
+   Each step keeps the page about 1600px wide in layout terms. */
+@media (min-width: 1900px) {
+  html { zoom: 1.2; }
+}
+@media (min-width: 2400px) {
+  html { zoom: 1.5; }
+}
+@media (min-width: 3000px) {
+  html { zoom: 1.9; }
+}
+@media (min-width: 3600px) {
+  html { zoom: 2.3; }
+}
+
 body {
   background-color: var(--bg-alabaster);
   color: var(--text-primary);
-  font-family: "Satoshi", system-ui, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -120,16 +169,16 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(21, 60, 59, 0.25);
+  background: rgba(31, 78, 78, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(184, 104, 114, 0.65);
+  background: rgba(208, 112, 122, 0.65);
 }
 
 .glass-editorial {
-  background: rgba(250, 247, 244, 0.84);
+  background: rgba(251, 246, 242, 0.9);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border-hairline);
@@ -138,8 +187,8 @@ body {
 .glass-dark {
   background: linear-gradient(
     145deg,
-    rgba(21, 60, 59, 0.97) 0%,
-    rgba(13, 41, 40, 0.99) 100%
+    rgba(31, 78, 78, 0.97) 0%,
+    rgba(22, 60, 60, 0.99) 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -164,4 +213,22 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Soft rose swoosh used under section headings */
+@layer components {
+.swoosh {
+  display: block;
+  height: 10px;
+  width: 140px;
+  background: no-repeat center / 100% 100%
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 40 1, 100 1, 138 5' stroke='%23d0707a' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+}
+
+.hero-wash {
+  background:
+    radial-gradient(60% 80% at 85% 30%, rgba(246, 220, 219, 0.9) 0%, rgba(251, 246, 242, 0) 70%),
+    radial-gradient(50% 70% at 10% 90%, rgba(244, 214, 212, 0.55) 0%, rgba(251, 246, 242, 0) 70%),
+    linear-gradient(180deg, #fbf3ef 0%, #fbeeea 100%);
 }
